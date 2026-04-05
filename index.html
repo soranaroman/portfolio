@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sorana Roman — AI Implementation Consultant. Workflow automation, process design, and custom AI tools based in Spain." />
+  <title>Sorana Roman · AI Implementation Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #020308;
+      --bg-panel: rgba(8, 14, 28, 0.72);
+      --navy: #0a1020;
+      --cyan: #2ee6ff;
+      --cyan-dim: rgba(46, 230, 255, 0.45);
+      --blue: #3d8bff;
+      --blue-glow: rgba(61, 139, 255, 0.35);
+      --text: #e8f4ff;
+      --text-muted: rgba(200, 220, 240, 0.65);
+      --line: rgba(46, 230, 255, 0.12);
+      --font-display: "Rajdhani", system-ui, sans-serif;
+      --font-body: "Space Grotesk", system-ui, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg-deep);
+      overflow-x: hidden;
+    }
+
+    a { color: var(--cyan); text-decoration: none; transition: color 0.25s var(--ease), text-shadow 0.25s var(--ease); }
+    a:hover { color: #fff; text-shadow: 0 0 20px var(--cyan-dim); }
+    a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    /* —— Layout —— */
+    .wrap {
+      width: min(1120px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* —— Header —— */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      background: linear-gradient(180deg, rgba(2, 3, 8, 0.92) 0%, rgba(2, 3, 8, 0.65) 70%, transparent 100%);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    header.scrolled {
+      border-bottom-color: var(--line);
+      background: rgba(2, 3, 8, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .logo span { color: var(--cyan); font-weight: 700; }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+    nav a {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    nav a:hover { color: var(--cyan); text-shadow: none; }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 0 5rem;
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(46, 230, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 230, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 0%, var(--bg-deep) 78%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 38rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cyan-dim);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.15s forwards;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 6vw, 3.75rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.35rem;
+      text-shadow: 0 0 40px var(--blue-glow);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.3s forwards;
+    }
+    .hero .title-line {
+      display: block;
+      background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero .subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin: 0 0 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.45s forwards;
+    }
+    .hero .tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin: 0 0 2.25rem;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.6s forwards;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.85rem;
+      color: var(--bg-deep);
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 100%);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 1px rgba(46, 230, 255, 0.5),
+        0 0 32px rgba(46, 230, 255, 0.25);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease) 0.75s forwards;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px rgba(46, 230, 255, 0.8),
+        0 0 48px rgba(61, 139, 255, 0.45);
+    }
+    .cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .cta svg { width: 1rem; height: 1rem; fill: currentColor; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* —— Sections —— */
+    section {
+      position: relative;
+      padding: 5rem 0;
+    }
+    section::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: min(900px, 80vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+    .section-head {
+      margin-bottom: 2.75rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+    }
+    .section-num {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--cyan-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    /* —— Reveal on scroll —— */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* —— Service cards —— */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      position: relative;
+      padding: 1.75rem 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 3px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(46, 230, 255, 0.25), transparent 50%, rgba(61, 139, 255, 0.15));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+    .card:hover {
+      border-color: rgba(46, 230, 255, 0.28);
+      box-shadow: 0 0 40px rgba(46, 230, 255, 0.08);
+      transform: translateY(-3px);
+    }
+    .card:hover::before { opacity: 1; }
+    .card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.65rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .card-icon {
+      width: 2.25rem;
+      height: 2px;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 12px var(--cyan-dim);
+    }
+
+    /* —— Work placeholder —— */
+    .work-panel {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      backdrop-filter: blur(10px);
+    }
+    .work-panel h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+      color: var(--text);
+    }
+    .work-panel p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 40rem;
+      margin-inline: auto;
+    }
+    .work-panel p + p {
+      margin-top: 1.1rem;
+    }
+    .work-panel strong {
+      font-weight: 500;
+      color: rgba(232, 244, 255, 0.92);
+    }
+    .work-glow {
+      display: inline-block;
+      width: 120px;
+      height: 1px;
+      margin-top: 2rem;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      box-shadow: 0 0 20px var(--cyan-dim);
+      animation: pulseLine 4s ease-in-out infinite;
+    }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.4; transform: scaleX(0.85); }
+      50% { opacity: 1; transform: scaleX(1); }
+    }
+
+    /* —— About —— */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 800px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+        gap: 3.5rem;
+      }
+    }
+    .about-text p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-photo-wrap {
+      position: relative;
+      justify-self: center;
+      width: 100%;
+      max-width: 280px;
+    }
+    .about-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border: 1px solid rgba(46, 230, 255, 0.35);
+      border-radius: 3px;
+      pointer-events: none;
+      box-shadow: 0 0 30px rgba(46, 230, 255, 0.12);
+      z-index: 1;
+    }
+    /* Crop box: aspect-ratio on <img> is inconsistent; wrapper + overflow enforces square + object-position */
+    .about-photo-crop {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .about-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: saturate(0.92) contrast(1.05);
+    }
+
+    /* —— Contact —— */
+    .contact-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .contact-item {
+      flex: 1 1 240px;
+      padding: 1.5rem 1.75rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .contact-item:hover {
+      border-color: rgba(46, 230, 255, 0.22);
+      box-shadow: 0 0 28px rgba(61, 139, 255, 0.1);
+    }
+    .contact-item span {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cyan-dim);
+      margin-bottom: 0.5rem;
+    }
+    .contact-item a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* —— Footer —— */
+    footer {
+      padding: 2.5rem 0 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+    footer .loc {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-top: 0.35rem;
+      color: rgba(200, 220, 240, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-eyebrow, .hero h1, .hero .subtitle, .hero .tagline, .cta {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .work-glow { animation: none; opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="Home">Sorana <span>Roman</span></a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">What I do</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="hero-eyebrow">Spain · Remote-first</p>
+        <h1><span class="title-line">Sorana Roman</span></h1>
+        <p class="subtitle">AI Implementation Consultant</p>
+        <p class="tagline">I map your business, find what slows you down, and build AI tools that give you time back.</p>
+        <a class="cta" href="#contact">
+          Let's talk
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="services" class="wrap">
+      <div class="section-head reveal">
+        <p class="section-num">01</p>
+        <h2>What I do</h2>
+        <p>Practical AI that fits how you already work — not another dashboard nobody opens.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"></div>
+          <h3>AI Workflow Automation</h3>
+          <p>Connect systems, remove copy-paste, and let reliable automations handle the repetitive parts of your day.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"></div>
+          <h3>Process Mapping &amp; Redesign</h3>
+          <p>Clear maps of how work really flows, where friction hides, and what to fix first for the biggest gain.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"></div>
+          <h3>Custom AI Tools</h3>
+          <p>Lightweight assistants and internal tools tuned to your data, tone, and rules — built for adoption.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"></div>
+          <h3>AI Implementation Consulting</h3>
+          <p>Vendor-agnostic guidance: pilots, governance, training, and rollout so teams trust what you ship.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="wrap">
+      <div class="section-head reveal">
+        <p class="section-num">02</p>
+        <h2>Work</h2>
+        <p>Each engagement ships as something you can use: guides, process visuals, or tools — not a slide deck that ages overnight.</p>
+      </div>
+      <div class="work-panel reveal">
+        <h3>Case studies coming soon</h3>
+        <p>I treat each project as a <strong>standalone deliverable</strong> — redesigned operational guides, visual process documents, and lightweight automation — so teams inherit something clear and maintainable, not a one-off demo.</p>
+        <p>Right now I'm reworking <strong>investment and relocation guides</strong> for a real estate agency: same substance, but easier to scan, more visual hierarchy, and simpler paths through dense information.</p>
+        <p>Detailed case write-ups are on the way. If this sounds like the kind of work you need, <a href="#contact">get in touch</a> — I'm happy to talk scope without the pitch deck.</p>
+        <div class="work-glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <div class="section-head reveal">
+        <p class="section-num">03</p>
+        <h2>About</h2>
+        <p>The human behind the interface.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm Sorana — an AI implementation consultant based in Spain. I spend most of my time with founders and operators who are curious about AI but allergic to hype.</p>
+          <p>My approach is simple: understand the real process first, then introduce automation and AI only where it earns its place. That usually means fewer tools, clearer handoffs, and hours returned to the people who were drowning in admin.</p>
+          <p>When I'm not mapping workflows or prototyping tools, I'm probably refining prompts, reading release notes, or explaining to someone patient why their spreadsheet is secretly a product.</p>
+        </div>
+        <div class="about-photo-wrap reveal">
+          <div class="about-photo-crop">
+            <img class="about-photo" src="linkedin.jpeg" alt="Portrait of Sorana Roman" width="560" height="560" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap">
+      <div class="section-head reveal">
+        <p class="section-num">04</p>
+        <h2>Contact</h2>
+        <p>Tell me what you're trying to fix — I'll reply with honest next steps.</p>
+      </div>
+      <div class="contact-panel reveal">
+        <div class="contact-item">
+          <span>Email</span>
+          <!-- Replace href and visible address with your real email -->
+          <a href="mailto:hello@soranaroman.com">hello@soranaroman.com</a>
+        </div>
+        <div class="contact-item">
+          <span>LinkedIn</span>
+          <!-- Replace with your profile URL -->
+          <a href="https://www.linkedin.com/in/sorana-roman/" rel="noopener noreferrer" target="_blank">linkedin.com/in/sorana-roman</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="y"></span> Sorana Roman. All rights reserved.</p>
+      <p class="loc">Based in Spain</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById("y").textContent = new Date().getFullYear();
+
+      var header = document.getElementById("site-header");
+      function onScroll() {
+        header.classList.toggle("scrolled", window.scrollY > 40);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* Subtle particle field + scan feel */
+      var canvas = document.getElementById("hero-canvas");
+      if (!canvas || !canvas.getContext) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ctx = canvas.getContext("2d");
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var particles = [];
+      var w, h;
+
+      function resize() {
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initParticles() {
+        particles = [];
+        var count = Math.floor((w * h) / 22000);
+        count = Math.max(32, Math.min(count, 100));
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.2 + 0.3,
+            vx: (Math.random() - 0.5) * 0.15,
+            vy: (Math.random() - 0.5) * 0.15,
+            a: Math.random() * 0.5 + 0.15
+          });
+        }
+      }
+
+      var t = 0;
+      function tick() {
+        t += 0.008;
+        ctx.clearRect(0, 0, w, h);
+        var i, p;
+        for (i = 0; i < particles.length; i++) {
+          p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+          var pulse = 0.65 + 0.35 * Math.sin(t * 2 + i * 0.2);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(46, 230, 255, " + (p.a * pulse) + ")";
+          ctx.fill();
+        }
+        /* faint horizontal scan */
+        var scanY = (h * 0.25 + (Math.sin(t) * 0.5 + 0.5) * h * 0.45) | 0;
+        var g = ctx.createLinearGradient(0, scanY - 20, 0, scanY + 20);
+        g.addColorStop(0, "rgba(61, 139, 255, 0)");
+        g.addColorStop(0.5, "rgba(61, 139, 255, 0.04)");
+        g.addColorStop(1, "rgba(61, 139, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, scanY - 20, w, 40);
+
+        requestAnimationFrame(tick);
+      }
+
+      function start() {
+        resize();
+        initParticles();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", function () {
+        resize();
+        initParticles();
+      });
+      start();
+
+      /* Scroll reveal */
+      var reveals = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+        return;
+      }
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      reveals.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
