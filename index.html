@@ -779,6 +779,42 @@
       section[data-ui]::after { right: 1rem; }
       .contact-panel { grid-template-columns: 1fr; }
     }
+    /* —— Language toggle —— */
+    .lang-toggle {
+      display: flex;
+      gap: 0;
+      border: 1px solid rgba(46, 230, 255, 0.22);
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .lang-toggle button {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.32rem 0.52rem;
+      color: var(--text-muted);
+      background: rgba(5, 10, 20, 0.55);
+      border: none;
+      cursor: pointer;
+      transition: color 0.25s var(--ease), background 0.25s var(--ease), text-shadow 0.25s var(--ease);
+      line-height: 1;
+    }
+    .lang-toggle button + button {
+      border-left: 1px solid rgba(46, 230, 255, 0.15);
+    }
+    .lang-toggle button:hover {
+      color: var(--text);
+      background: rgba(46, 230, 255, 0.06);
+    }
+    .lang-toggle button.active {
+      color: var(--cyan);
+      background: rgba(46, 230, 255, 0.1);
+      text-shadow: 0 0 10px var(--cyan-dim);
+    }
+
     @media (max-width: 760px) {
       header { padding: 0.7rem 0; }
       .nav-inner { gap: 0.8rem; }
@@ -831,16 +867,21 @@
   <header id="site-header">
     <div class="wrap nav-inner">
       <a class="logo" href="#top" aria-label="Home">Sorana <span>Roman</span></a>
+      <div class="lang-toggle" aria-label="Language">
+        <button class="active" data-lang="en">EN</button>
+        <button data-lang="ro">RO</button>
+        <button data-lang="es">ES</button>
+      </div>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
         <span class="menu-icon" aria-hidden="true"><span></span></span>
         <span class="menu-label" id="menu-label">Menu</span>
       </button>
       <nav id="primary-nav" aria-label="Primary">
         <ul>
-          <li><a href="#services">What I do</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#services" data-i18n="nav.services">What I do</a></li>
+          <li><a href="#work" data-i18n="nav.work">Work</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -852,11 +893,11 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-vignette" aria-hidden="true"></div>
       <div class="wrap hero-content">
-        <p class="hero-eyebrow">Spain · Remote-first</p>
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Spain · Remote-first</p>
         <h1><span class="title-line"><span class="name-first">Sorana</span> <span class="name-last">Roman</span></span></h1>
-        <p class="subtitle">AI Implementation Consultant</p>
-        <p class="tagline">I <span class="tagline-mark">map your business</span>, find what <span class="tagline-mark">slows you down</span>, and build AI tools that <span class="tagline-mark">give you time back</span>.</p>
-        <a class="cta" href="#contact">
+        <p class="subtitle" data-i18n="hero.subtitle">AI Implementation Consultant</p>
+        <p class="tagline" data-i18n-html="hero.tagline">I <span class="tagline-mark">map your business</span>, find what <span class="tagline-mark">slows you down</span>, and build AI tools that <span class="tagline-mark">give you time back</span>.</p>
+        <a class="cta" href="#contact" data-i18n="hero.cta">
           Let's talk
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -866,29 +907,29 @@
     <section id="services" class="wrap" data-ui="MODULE.SERVICES">
       <div class="section-head reveal">
         <p class="section-num">01</p>
-        <h2>What I do</h2>
-        <p>Practical AI that fits how you already work — not another dashboard nobody opens.</p>
+        <h2 data-i18n="services.title">What I do</h2>
+        <p data-i18n="services.desc">Practical AI that fits how you already work — not another dashboard nobody opens.</p>
       </div>
       <div class="cards">
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true"></div>
-          <h3>AI Workflow Automation</h3>
-          <p>Connect systems, remove copy-paste, and let reliable automations handle the repetitive parts of your day.</p>
+          <h3 data-i18n="card1.title">AI Workflow Automation</h3>
+          <p data-i18n="card1.desc">Connect systems, remove copy-paste, and let reliable automations handle the repetitive parts of your day.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true"></div>
-          <h3>Process Mapping &amp; Redesign</h3>
-          <p>Clear maps of how work really flows, where friction hides, and what to fix first for the biggest gain.</p>
+          <h3 data-i18n="card2.title">Process Mapping &amp; Redesign</h3>
+          <p data-i18n="card2.desc">Clear maps of how work really flows, where friction hides, and what to fix first for the biggest gain.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true"></div>
-          <h3>Custom AI Tools</h3>
-          <p>Lightweight assistants and internal tools tuned to your data, tone, and rules — built for adoption.</p>
+          <h3 data-i18n="card3.title">Custom AI Tools</h3>
+          <p data-i18n="card3.desc">Lightweight assistants and internal tools tuned to your data, tone, and rules — built for adoption.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true"></div>
-          <h3>AI Implementation Consulting</h3>
-          <p>Vendor-agnostic guidance: pilots, governance, training, and rollout so teams trust what you ship.</p>
+          <h3 data-i18n="card4.title">AI Implementation Consulting</h3>
+          <p data-i18n="card4.desc">Vendor-agnostic guidance: pilots, governance, training, and rollout so teams trust what you ship.</p>
         </article>
       </div>
     </section>
@@ -896,14 +937,14 @@
     <section id="work" class="wrap" data-ui="MODULE.ARCHIVE">
       <div class="section-head reveal">
         <p class="section-num">02</p>
-        <h2>Work</h2>
-        <p>Each engagement ships as something you can use: guides, process visuals, or tools — not a slide deck that ages overnight.</p>
+        <h2 data-i18n="work.title">Work</h2>
+        <p data-i18n="work.desc">Each engagement ships as something you can use: guides, process visuals, or tools — not a slide deck that ages overnight.</p>
       </div>
       <div class="work-panel reveal">
-        <h3>Case studies coming soon</h3>
-        <p>I treat each project as a <strong>standalone deliverable</strong> — redesigned operational guides, visual process documents, and lightweight automation — so teams inherit something clear and maintainable, not a one-off demo.</p>
-        <p>Right now I'm reworking <strong>investment and relocation guides</strong> for a real estate agency: same substance, but easier to scan, more visual hierarchy, and simpler paths through dense information.</p>
-        <p>Detailed case write-ups are on the way. If this sounds like the kind of work you need, <a href="#contact">get in touch</a> — I'm happy to talk scope without the pitch deck.</p>
+        <h3 data-i18n="work.panel.title">Case studies coming soon</h3>
+        <p data-i18n-html="work.panel.p1">I treat each project as a <strong>standalone deliverable</strong> — redesigned operational guides, visual process documents, and lightweight automation — so teams inherit something clear and maintainable, not a one-off demo.</p>
+        <p data-i18n-html="work.panel.p2">Right now I'm reworking <strong>investment and relocation guides</strong> for a real estate agency: same substance, but easier to scan, more visual hierarchy, and simpler paths through dense information.</p>
+        <p data-i18n-html="work.panel.p3">Detailed case write-ups are on the way. If this sounds like the kind of work you need, <a href="#contact">get in touch</a> — I'm happy to talk scope without the pitch deck.</p>
         <div class="work-glow" aria-hidden="true"></div>
       </div>
     </section>
@@ -911,14 +952,14 @@
     <section id="about" class="wrap" data-ui="MODULE.PROFILE">
       <div class="section-head reveal">
         <p class="section-num">03</p>
-        <h2>About</h2>
-        <p>The human behind the interface.</p>
+        <h2 data-i18n="about.title">About</h2>
+        <p data-i18n="about.desc">The human behind the interface.</p>
       </div>
       <div class="about-grid">
         <div class="about-text reveal">
-          <p>I'm Sorana — an AI implementation consultant based in Spain. I spend most of my time with founders and operators who are curious about AI but allergic to hype.</p>
-          <p>My approach is simple: understand the real process first, then introduce automation and AI only where it earns its place. That usually means fewer tools, clearer handoffs, and hours returned to the people who were drowning in admin.</p>
-          <p>When I'm not mapping workflows or prototyping tools, I'm probably refining prompts, reading release notes, or explaining to someone patient why their spreadsheet is secretly a product.</p>
+          <p data-i18n="about.p1">I'm Sorana — an AI implementation consultant based in Spain. I spend most of my time with founders and operators who are curious about AI but allergic to hype.</p>
+          <p data-i18n="about.p2">My approach is simple: understand the real process first, then introduce automation and AI only where it earns its place. That usually means fewer tools, clearer handoffs, and hours returned to the people who were drowning in admin.</p>
+          <p data-i18n="about.p3">When I'm not mapping workflows or prototyping tools, I'm probably refining prompts, reading release notes, or explaining to someone patient why their spreadsheet is secretly a product.</p>
         </div>
         <div class="about-photo-wrap reveal">
           <div class="about-photo-crop">
@@ -931,16 +972,16 @@
     <section id="contact" class="wrap" data-ui="MODULE.CONTACT">
       <div class="section-head reveal">
         <p class="section-num">04</p>
-        <h2>Contact</h2>
-        <p>Tell me what you're trying to fix — I'll reply with honest next steps.</p>
+        <h2 data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.desc">Tell me what you're trying to fix — I'll reply with honest next steps.</p>
       </div>
       <div class="contact-panel reveal">
         <div class="contact-item">
-          <span>Email</span>
+          <span data-i18n="contact.email">Email</span>
           <a href="mailto:sorana.roman@gmail.com">sorana.roman@gmail.com</a>
         </div>
         <div class="contact-item">
-          <span>LinkedIn</span>
+          <span data-i18n="contact.linkedin">LinkedIn</span>
           <a href="https://www.linkedin.com/in/sorana-roman-3611031a/" rel="noopener noreferrer" target="_blank">linkedin.com/in/sorana-roman-3611031a</a>
         </div>
       </div>
@@ -958,14 +999,173 @@
 
   <footer>
     <div class="wrap">
-      <p>© <span id="y"></span> Sorana Roman. All rights reserved.</p>
-      <p class="loc">Based in Spain</p>
+      <p data-i18n-html="footer.copy">© <span id="y"></span> Sorana Roman. All rights reserved.</p>
+      <p class="loc" data-i18n="footer.loc">Based in Spain</p>
     </div>
   </footer>
 
   <script>
     (function () {
+      /* —— Translations —— */
+      var translations = {
+        en: {
+          "nav.services": "What I do",
+          "nav.work": "Work",
+          "nav.about": "About",
+          "nav.contact": "Contact",
+          "hero.eyebrow": "Spain · Remote-first",
+          "hero.subtitle": "AI Implementation Consultant",
+          "hero.tagline": 'I <span class="tagline-mark">map your business</span>, find what <span class="tagline-mark">slows you down</span>, and build AI tools that <span class="tagline-mark">give you time back</span>.',
+          "hero.cta": "Let's talk",
+          "services.title": "What I do",
+          "services.desc": "Practical AI that fits how you already work — not another dashboard nobody opens.",
+          "card1.title": "AI Workflow Automation",
+          "card1.desc": "Connect systems, remove copy-paste, and let reliable automations handle the repetitive parts of your day.",
+          "card2.title": "Process Mapping & Redesign",
+          "card2.desc": "Clear maps of how work really flows, where friction hides, and what to fix first for the biggest gain.",
+          "card3.title": "Custom AI Tools",
+          "card3.desc": "Lightweight assistants and internal tools tuned to your data, tone, and rules — built for adoption.",
+          "card4.title": "AI Implementation Consulting",
+          "card4.desc": "Vendor-agnostic guidance: pilots, governance, training, and rollout so teams trust what you ship.",
+          "work.title": "Work",
+          "work.desc": "Each engagement ships as something you can use: guides, process visuals, or tools — not a slide deck that ages overnight.",
+          "work.panel.title": "Case studies coming soon",
+          "work.panel.p1": 'I treat each project as a <strong>standalone deliverable</strong> — redesigned operational guides, visual process documents, and lightweight automation — so teams inherit something clear and maintainable, not a one-off demo.',
+          "work.panel.p2": 'Right now I\'m reworking <strong>investment and relocation guides</strong> for a real estate agency: same substance, but easier to scan, more visual hierarchy, and simpler paths through dense information.',
+          "work.panel.p3": 'Detailed case write-ups are on the way. If this sounds like the kind of work you need, <a href="#contact">get in touch</a> — I\'m happy to talk scope without the pitch deck.',
+          "about.title": "About",
+          "about.desc": "The human behind the interface.",
+          "about.p1": "I'm Sorana — an AI implementation consultant based in Spain. I spend most of my time with founders and operators who are curious about AI but allergic to hype.",
+          "about.p2": "My approach is simple: understand the real process first, then introduce automation and AI only where it earns its place. That usually means fewer tools, clearer handoffs, and hours returned to the people who were drowning in admin.",
+          "about.p3": "When I'm not mapping workflows or prototyping tools, I'm probably refining prompts, reading release notes, or explaining to someone patient why their spreadsheet is secretly a product.",
+          "contact.title": "Contact",
+          "contact.desc": "Tell me what you're trying to fix — I'll reply with honest next steps.",
+          "contact.email": "Email",
+          "contact.linkedin": "LinkedIn",
+          "footer.copy": '© <span id="y">' + new Date().getFullYear() + '</span> Sorana Roman. All rights reserved.',
+          "footer.loc": "Based in Spain",
+          "menu.open": "Menu",
+          "menu.close": "Close",
+          "menu.ariaOpen": "Open menu",
+          "menu.ariaClose": "Close menu"
+        },
+        ro: {
+          "nav.services": "Servicii",
+          "nav.work": "Portofoliu",
+          "nav.about": "Despre mine",
+          "nav.contact": "Contact",
+          "hero.eyebrow": "Spania · Remote-first",
+          "hero.subtitle": "Consultant de Implementare AI",
+          "hero.tagline": 'Îți <span class="tagline-mark">mapez business-ul</span>, găsesc ce te <span class="tagline-mark">încetinește</span> și construiesc tool-uri AI care îți <span class="tagline-mark">dau timpul înapoi</span>.',
+          "hero.cta": "Hai să vorbim",
+          "services.title": "Ce fac",
+          "services.desc": "AI practic, adaptat la cum lucrezi deja — nu încă un dashboard pe care nu-l deschide nimeni.",
+          "card1.title": "Workflow Automation cu AI",
+          "card1.desc": "Conectez sisteme, elimin copy-paste-ul și las automatizările să preia tot ce e repetitiv din ziua ta.",
+          "card2.title": "Mapare & Redesign de Procese",
+          "card2.desc": "Hărți clare ale workflow-ului real — unde se pierde timp, unde apare fricțiunea și ce merită reparat primul.",
+          "card3.title": "Tool-uri AI Custom",
+          "card3.desc": "Asistenți și tool-uri interne calibrate pe datele, tonul și regulile tale — gândite să fie adoptate.",
+          "card4.title": "Consultanță de Implementare AI",
+          "card4.desc": "Ghidaj vendor-agnostic: piloturi, governance, training și rollout — ca echipa ta să aibă încredere în ce livrezi.",
+          "work.title": "Portofoliu",
+          "work.desc": "Fiecare proiect se livrează ca ceva ce poți folosi: ghiduri, vizualizări de procese sau tool-uri — nu un slide deck care se învechește peste noapte.",
+          "work.panel.title": "Studii de caz — în curând",
+          "work.panel.p1": 'Fiecare proiect e un <strong>livrabil de sine stătător</strong> — ghiduri operaționale refăcute, documente vizuale de proces și automatizare light — ca echipele să primească ceva clar și ușor de întreținut, nu un demo de unică folosință.',
+          "work.panel.p2": 'Acum lucrez la <strong>ghiduri de investiții și relocare</strong> pentru o agenție imobiliară: aceeași substanță, dar mai ușor de parcurs, cu ierarhie vizuală mai bună și căi mai simple prin informații dense.',
+          "work.panel.p3": 'Studiile de caz detaliate vin în curând. Dacă asta sună ca ce ai nevoie, <a href="#contact">scrie-mi</a> — vorbim cu plăcere despre proiectul tău, fără pitch deck.',
+          "about.title": "Despre mine",
+          "about.desc": "Omul din spatele interfeței.",
+          "about.p1": "Sunt Sorana — consultant de implementare AI, cu baza în Spania. Lucrez mai ales cu fondatori și manageri de operațiuni curioși de AI, dar alergici la hype.",
+          "about.p2": "Abordarea mea e simplă: înțeleg procesul real mai întâi, apoi introduc automation și AI doar unde chiar contează. De obicei asta înseamnă mai puține tool-uri, handoff-uri mai clare și ore câștigate înapoi de oamenii care se înecau în admin.",
+          "about.p3": "Când nu mapez workflow-uri sau prototipez tool-uri, probabil rafinez prompt-uri, citesc release notes sau explic cuiva răbdător de ce spreadsheet-ul lor e de fapt un produs.",
+          "contact.title": "Contact",
+          "contact.desc": "Spune-mi ce vrei să rezolvi — îți răspund cu pași concreți, fără ocolișuri.",
+          "contact.email": "Email",
+          "contact.linkedin": "LinkedIn",
+          "footer.copy": '© <span id="y">' + new Date().getFullYear() + '</span> Sorana Roman. Toate drepturile rezervate.',
+          "footer.loc": "Cu baza în Spania",
+          "menu.open": "Meniu",
+          "menu.close": "Închide",
+          "menu.ariaOpen": "Deschide meniu",
+          "menu.ariaClose": "Închide meniu"
+        },
+        es: {
+          "nav.services": "Servicios",
+          "nav.work": "Proyectos",
+          "nav.about": "Sobre mí",
+          "nav.contact": "Contacto",
+          "hero.eyebrow": "España · Remote-first",
+          "hero.subtitle": "Consultora de Implementación AI",
+          "hero.tagline": '<span class="tagline-mark">Mapeo tu negocio</span>, detecto lo que te <span class="tagline-mark">frena</span> y creo herramientas AI que te <span class="tagline-mark">devuelven tiempo</span>.',
+          "hero.cta": "Hablemos",
+          "services.title": "Qué hago",
+          "services.desc": "AI práctico que encaja con tu forma de trabajar — no otro dashboard que nadie abre.",
+          "card1.title": "Automatización de Workflows con AI",
+          "card1.desc": "Conecto sistemas, elimino el copy-paste y dejo que las automatizaciones se encarguen de lo repetitivo de tu día.",
+          "card2.title": "Mapeo y Rediseño de Procesos",
+          "card2.desc": "Mapas claros de cómo fluye el trabajo de verdad, dónde se esconde la fricción y qué merece la pena arreglar primero.",
+          "card3.title": "Herramientas AI a Medida",
+          "card3.desc": "Asistentes y herramientas internas ajustadas a tus datos, tu tono y tus reglas — diseñadas para que se adopten de verdad.",
+          "card4.title": "Consultoría de Implementación AI",
+          "card4.desc": "Orientación vendor-agnostic: pilotos, governance, formación y rollout para que tu equipo confíe en lo que entregas.",
+          "work.title": "Proyectos",
+          "work.desc": "Cada proyecto se entrega como algo que puedes usar: guías, visuales de proceso o herramientas — no una presentación que caduca de un día para otro.",
+          "work.panel.title": "Casos de estudio próximamente",
+          "work.panel.p1": 'Cada proyecto es un <strong>entregable independiente</strong> — guías operativas rediseñadas, documentos visuales de proceso y automatización ligera — para que los equipos reciban algo claro y mantenible, no una demo de un solo uso.',
+          "work.panel.p2": 'Ahora mismo estoy rehaciendo <strong>guías de inversión y reubicación</strong> para una agencia inmobiliaria: el mismo contenido, pero más fácil de leer, con mejor jerarquía visual y caminos más claros entre información densa.',
+          "work.panel.p3": 'Los casos detallados vienen pronto. Si esto se parece a lo que necesitas, <a href="#contact">escríbeme</a> — hablamos de tu proyecto sin pitch deck.',
+          "about.title": "Sobre mí",
+          "about.desc": "La persona detrás de la interfaz.",
+          "about.p1": "Soy Sorana — consultora de implementación AI con base en España. Trabajo sobre todo con fundadores y responsables de operaciones que sienten curiosidad por el AI pero son alérgicos al hype.",
+          "about.p2": "Mi enfoque es simple: entender el proceso real primero, y luego introducir automation y AI solo donde realmente aporta. Eso suele significar menos herramientas, handoffs más claros y horas devueltas a quienes se ahogaban en admin.",
+          "about.p3": "Cuando no estoy mapeando workflows o prototipando herramientas, seguramente estoy refinando prompts, leyendo release notes o explicándole a alguien con paciencia por qué su spreadsheet es en realidad un producto.",
+          "contact.title": "Contacto",
+          "contact.desc": "Cuéntame qué quieres resolver — te respondo con los pasos concretos, sin rodeos.",
+          "contact.email": "Email",
+          "contact.linkedin": "LinkedIn",
+          "footer.copy": '© <span id="y">' + new Date().getFullYear() + '</span> Sorana Roman. Todos los derechos reservados.',
+          "footer.loc": "Con base en España",
+          "menu.open": "Menú",
+          "menu.close": "Cerrar",
+          "menu.ariaOpen": "Abrir menú",
+          "menu.ariaClose": "Cerrar menú"
+        }
+      };
+
+      var currentLang = localStorage.getItem("lang") || "en";
+
+      function setLang(lang) {
+        currentLang = lang;
+        localStorage.setItem("lang", lang);
+        document.documentElement.lang = lang;
+        var t = translations[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t[el.getAttribute("data-i18n")];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          el.innerHTML = t[el.getAttribute("data-i18n-html")];
+        });
+        document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        /* Update mobile menu label if menu exists */
+        var ml = document.getElementById("menu-label");
+        var mt = document.getElementById("menu-toggle");
+        if (ml && mt) {
+          var isOpen = document.getElementById("site-header").classList.contains("menu-open");
+          ml.textContent = isOpen ? t["menu.close"] : t["menu.open"];
+          mt.setAttribute("aria-label", isOpen ? t["menu.ariaClose"] : t["menu.ariaOpen"]);
+        }
+      }
+
+      document.querySelector(".lang-toggle").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-lang]");
+        if (btn) setLang(btn.getAttribute("data-lang"));
+      });
+
       document.getElementById("y").textContent = new Date().getFullYear();
+      if (currentLang !== "en") setLang(currentLang);
 
       var header = document.getElementById("site-header");
       var menuToggle = document.getElementById("menu-toggle");
@@ -979,9 +1179,10 @@
 
       if (menuToggle) {
         function setMenuState(open) {
+          var t = translations[currentLang];
           menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-          if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
+          menuToggle.setAttribute("aria-label", open ? t["menu.ariaClose"] : t["menu.ariaOpen"]);
+          if (menuLabel) menuLabel.textContent = open ? t["menu.close"] : t["menu.open"];
         }
         menuToggle.addEventListener("click", function () {
           var open = header.classList.toggle("menu-open");
